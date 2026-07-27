@@ -3,15 +3,14 @@ import Link from "next/link";
 import Background from "@/components/Background";
 import { siteConfig } from "@/lib/site";
 
+const BOOKING_SRC =
+  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1BOFZI7HESP3tx7q8MGURYnMiZ2B3Bqfquewml1CiGHtWsiSdUA2214rVvIafO8XtMGEI4iyGW?gv=true";
+
 export const metadata: Metadata = {
   title: "AI SEO Tanácsadás",
   description:
-    "A személyes AI SEO konzultáció online foglalása hamarosan elérhető. Addig is elérsz emailben vagy WhatsAppon.",
+    "Foglalj időpontot egy személyes AI SEO konzultációra. Ha inkább írnál, elérsz emailben vagy WhatsAppon is.",
   alternates: { canonical: "/ai-seo-tanacsadas" },
-  // Amíg nincs mögötte valódi tartalom, ne kerüljön a keresőkbe: egy üres
-  // "hamarosan" oldal indexelve csak rontja a domain képét. A foglalás
-  // élesítésekor ezt a blokkot törölni kell, és felvenni a sitemap.ts-be.
-  robots: { index: false, follow: true },
 };
 
 export default function Consulting() {
@@ -23,15 +22,22 @@ export default function Consulting() {
   return (
     <>
       <Background />
-      <main className="page">
+      <main className="page page--booking">
         <article className="card soon">
-          <p className="soon__badge">Hamarosan</p>
           <h1 className="soon__title">AI SEO Tanácsadás</h1>
           <p className="soon__lead">
-            Az online időpontfoglalás még készül. Ha személyes konzultációra
-            gondolsz, írj nyugodtan, ugyanúgy egyeztetünk egy időpontot, csak
-            eggyel kevesebb kattintással.
+            Válassz egy időpontot a naptárban egy személyes konzultációra. Ha
+            inkább előbb kérdeznél, írj emailben vagy WhatsAppon.
           </p>
+
+          <div className="booking">
+            <iframe
+              src={BOOKING_SRC}
+              title="AI SEO konzultáció időpontfoglalás"
+              className="booking__frame"
+              loading="lazy"
+            />
+          </div>
 
           <div className="soon__actions">
             <a className="soon__btn soon__btn--primary" href={`mailto:${c.email}`}>

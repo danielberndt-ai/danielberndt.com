@@ -54,9 +54,8 @@ export const siteConfig = {
     {
       label: "AI SEO Tanácsadás",
       description: "Foglalj egy időpontot egy személyes konzultációra",
-      // Átmeneti "hamarosan" oldal. Ha megvan a Google Calendar foglalási
-      // link, cseréld ki ide, állítsd az external-t true-ra, és töröld az
-      // app/ai-seo-tanacsadas oldalt (vagy tedd rá az indexelést).
+      // Belső foglalási oldal a beágyazott Google Calendar naptárral
+      // (app/ai-seo-tanacsadas). Ugyanabban a fülben nyílik.
       href: "/ai-seo-tanacsadas",
       external: false,
     },

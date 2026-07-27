@@ -386,8 +386,30 @@ a:focus-visible {
 /* ==========================================================================
    "Hamarosan" oldal
    ========================================================================== */
+/* A foglalási naptár szélesebb, mint a 480px-es alapkártya. */
+.page--booking {
+  max-width: 760px;
+}
+
 .soon {
   text-align: center;
+}
+
+.booking {
+  margin-top: 1.6rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* Világos alap, hogy a Google fehér hátterű iframe-je ne villantson a
+     sötét kártyán, amíg tölt. */
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+}
+
+.booking__frame {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 0;
 }
 
 .soon__badge {

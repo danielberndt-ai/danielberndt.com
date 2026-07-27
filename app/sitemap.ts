@@ -9,5 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${siteConfig.url}/ai-seo-tanacsadas`,
+      lastModified: new Date(siteConfig.contentModified),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }
