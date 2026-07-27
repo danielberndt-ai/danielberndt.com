@@ -16,7 +16,7 @@ export const siteConfig = {
   // Szándékosan kézzel írt dátum, nem build-idő: csak akkor írd át, ha a
   // szövegek vagy a linkek tényleg változtak. Így a frissesség jelzés igaz
   // marad egy puszta újradeploy után is. Formátum: YYYY-MM-DD.
-  contentModified: "2026-07-17",
+  contentModified: "2026-07-27",
 
   // Profilkép a public mappából
   avatar: "/profile.jpg",
@@ -25,7 +25,7 @@ export const siteConfig = {
   // Kapcsolati ikonok (a profil alatt, sorban)
   // ---------------------------------------------------------------------------
   contacts: {
-    email: "danielberndt89@gmail.com",
+    email: "danielberndt@aiseoklub.hu",
     // WhatsApp: nemzetközi formátum, csak számjegyek (a + és a szóközök nélkül)
     whatsapp: "36304441892",
     // Előre kitöltött WhatsApp üzenet (opcionális)
