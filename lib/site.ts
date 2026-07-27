@@ -63,3 +63,20 @@ export const siteConfig = {
 } as const;
 
 export type SiteConfig = typeof siteConfig;
+
+// A gépi olvasású fájlok (llms.txt, agents.json) számára: minden meghirdethető
+// link abszolút URL-lel. A belső oldalak (relatív href) a domainre oldódnak
+// fel. Az esetleges kitöltetlen placeholderek (se http-vel, se /-rel nem
+// kezdődnek) továbbra is kimaradnak.
+export function publishedLinks() {
+  return siteConfig.links
+    .filter(
+      (link) => link.href.startsWith("http") || link.href.startsWith("/")
+    )
+    .map((link) => ({
+      ...link,
+      url: link.href.startsWith("http")
+        ? link.href
+        : `${siteConfig.url}${link.href}`,
+    }));
+}

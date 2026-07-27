@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site";
+import { publishedLinks, siteConfig } from "@/lib/site";
 
 // Aiia ai-agent.json formátum. A mezőkészletet az Aiia élő manifesztje adja
 // (https://aiia.ro/ai-agent.json): name és description kötelező, a többi
@@ -16,15 +16,13 @@ export function buildAgentManifest() {
       linkedin: siteConfig.contacts.linkedin,
       instagram: siteConfig.contacts.instagramPro,
     },
-    // Csak a valódi, működő célpontok. A belső, "hamarosan" állapotú oldalak
-    // (relatív href) kimaradnak — lásd az app/llms.txt/route.ts indoklását.
-    actions: siteConfig.links
-      .filter((link) => link.href.startsWith("http"))
-      .map((link) => ({
-        name: link.label,
-        description: link.description,
-        url: link.href,
-      })),
+    // A meghirdethető linkek abszolút URL-lel (a belső oldalak is), lásd a
+    // publishedLinks() indoklását a lib/site.ts-ben.
+    actions: publishedLinks().map((link) => ({
+      name: link.label,
+      description: link.description,
+      url: link.url,
+    })),
   };
 }
 

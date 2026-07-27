@@ -1,17 +1,9 @@
-import { siteConfig } from "@/lib/site";
+import { publishedLinks, siteConfig } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-// Csak a valódi, működő célpontokat hirdetjük meg. A belső, még "hamarosan"
-// állapotú oldalak (relatív href) szándékosan kimaradnak: az AI SEO
-// Tanácsadás oldala noindex, amíg nincs mögötte foglalás — értelmetlen
-// lenne szolgáltatásként ajánlani. Ha élesedik, abszolút URL-t kap, és
-// automatikusan bekerül.
-const publishedLinks = siteConfig.links.filter((link) =>
-  link.href.startsWith("http")
-);
-
 export function GET() {
+  const links = publishedLinks();
   const body = `# ${siteConfig.name}
 
 > ${siteConfig.tagline}. ${siteConfig.bio}
@@ -20,8 +12,8 @@ ${siteConfig.name} magyar nyelven dolgozik, és abban segít, hogy egy márka me
 
 ## Szolgáltatások
 
-${publishedLinks
-  .map((link) => `- [${link.label}](${link.href}): ${link.description}`)
+${links
+  .map((link) => `- [${link.label}](${link.url}): ${link.description}`)
   .join("\n")}
 
 ## Kapcsolat
