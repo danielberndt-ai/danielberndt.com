@@ -15,9 +15,6 @@ export default function Avatar() {
           width={160}
           height={160}
           priority
-          // A next/image alapból egyetlen állóképpé optimalizálná az animált
-          // GIF-et; az unoptimized megőrzi a mozgást.
-          unoptimized
           className="avatar-img"
         />
       </div>

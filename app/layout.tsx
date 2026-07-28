@@ -90,7 +90,7 @@ function JsonLd() {
     name: siteConfig.name,
     alternateName: "Berndt Dániel",
     url: siteConfig.url,
-    image: `${siteConfig.url}${siteConfig.avatarStatic}`,
+    image: `${siteConfig.url}${siteConfig.avatar}`,
     jobTitle: siteConfig.tagline,
     description: siteConfig.bio,
     email: `mailto:${siteConfig.contacts.email}`,
