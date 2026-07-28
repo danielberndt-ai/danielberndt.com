@@ -16,10 +16,15 @@ export const siteConfig = {
   // Szándékosan kézzel írt dátum, nem build-idő: csak akkor írd át, ha a
   // szövegek vagy a linkek tényleg változtak. Így a frissesség jelzés igaz
   // marad egy puszta újradeploy után is. Formátum: YYYY-MM-DD.
-  contentModified: "2026-07-27",
+  contentModified: "2026-07-28",
 
-  // Profilkép a public mappából
-  avatar: "/profile.jpg",
+  // Látható profilkép (animált GIF).
+  avatar: "/profile.gif",
+
+  // Statikus profilkép a gépi/közösségi hivatkozásokhoz (JSON-LD Person.image,
+  // OG kártya). Ezekhez állókép kell: az animált GIF-et a keresők és a
+  // közösségi crawlerek úgyis csak egyetlen frame-ként kezelnék.
+  avatarStatic: "/profile.jpg",
 
   // ---------------------------------------------------------------------------
   // Kapcsolati ikonok (a profil alatt, sorban)
