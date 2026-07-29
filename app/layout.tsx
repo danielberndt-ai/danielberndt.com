@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Inter } from "next/font/google";
 import { siteConfig } from "@/lib/site";
+import BottomBlur from "@/components/BottomBlur";
 import "./globals.css";
 
 // Display font: geometrikus, modern, kicsit futurisztikus
@@ -153,7 +154,10 @@ export default function RootLayout({
       <head>
         <JsonLd />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <BottomBlur />
+      </body>
     </html>
   );
 }

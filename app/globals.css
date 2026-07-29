@@ -603,6 +603,70 @@ a:focus-visible {
 }
 
 /* ==========================================================================
+   Alsó progresszív homály
+   --------------------------------------------------------------------------
+   Az oldal aljára levezető, kétréteges homály-sáv (az audit megoldása).
+   A backdrop-filter miatt portállal a <body> alá kerül. Két réteg a
+   finomabb, valóban progresszív hatásért.
+   ========================================================================== */
+.bottom-blur {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 1;
+  transition: opacity 280ms ease;
+}
+
+/* Az oldal legaljára érve eltűnik, hogy a footer tisztán látsszon. */
+.bottom-blur.is-hidden {
+  opacity: 0;
+}
+
+.bottom-blur::before,
+.bottom-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Enyhe, magasabbra érő homály. */
+.bottom-blur::before {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+}
+
+/* Erősebb homály + sötétedő átmenet csak a legalján (a desktop háttér
+   legmélyebb színéhez, a --base-abyss-hoz igazítva). */
+.bottom-blur::after {
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  background: linear-gradient(
+    to top,
+    rgba(1, 14, 13, 0.72) 0%,
+    rgba(1, 14, 13, 0) 100%
+  );
+  mask-image: linear-gradient(to top, #000 20%, transparent 75%);
+  -webkit-mask-image: linear-gradient(to top, #000 20%, transparent 75%);
+}
+
+/* Mobilon a sötétedés a lapos mobil háttérszínhez (--base-mobile) igazodik. */
+@media (max-width: 640px) {
+  .bottom-blur::after {
+    background: linear-gradient(
+      to top,
+      rgba(3, 38, 37, 0.72) 0%,
+      rgba(3, 38, 37, 0) 100%
+    );
+  }
+}
+
+/* ==========================================================================
    Süti-hozzájárulás
    ========================================================================== */
 .footer-link {
