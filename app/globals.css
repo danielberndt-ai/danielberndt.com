@@ -655,14 +655,10 @@ a:focus-visible {
   -webkit-mask-image: linear-gradient(to top, #000 20%, transparent 75%);
 }
 
-/* Mobilon a sötétedés a lapos mobil háttérszínhez (--base-mobile) igazodik. */
+/* Mobilon teljesen kikapcsoljuk az alsó homályt. */
 @media (max-width: 640px) {
-  .bottom-blur::after {
-    background: linear-gradient(
-      to top,
-      rgba(3, 38, 37, 0.72) 0%,
-      rgba(3, 38, 37, 0) 100%
-    );
+  .bottom-blur {
+    display: none;
   }
 }
 
